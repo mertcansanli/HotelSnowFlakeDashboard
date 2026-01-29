@@ -1,0 +1,27 @@
+
+--MONTHLY REVENUE
+
+SELECT booking_date,total_revenue
+FROM GOLD_AGG_DAILY_BOOKING
+ORDER BY booking_date;
+
+--MONTHLY BOOKINGS 
+SELECT booking_date, total_bookingS
+FROM HOTEL_DB.PUBLIC.GOLD_AGG_DAILY_BOOKING
+ORDER BY booking_date;
+
+--TOP 10 CITIES ORDERED BY REVENUE
+
+SELECT hotel_city, total_revenue
+FROM HOTEL_DB.PUBLIC.GOLD_AGG_HOTEL_CITY_SALES
+WHERE total_revenue is NOT NULL
+ORDER BY total_revenue DESC
+LIMIT 10;
+
+---Room Preference BAR CHART
+
+SELECT room_type, COUNT(*) AS total_bookings
+FROM HOTEL_DB.PUBLIC.HOTEL_BOOKING_GOLD_CLEAN
+GROUP BY room_type
+ORDER BY total_bookings DESC
+LIMIT 3;
